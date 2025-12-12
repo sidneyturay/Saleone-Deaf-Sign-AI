@@ -44,6 +44,8 @@ async function seed() {
     { name: "Family", description: "Signs for family members and relationships", iconName: "users", color: "#8B5CF6" },
     { name: "Food & Drink", description: "Signs for food, drinks, and dining", iconName: "utensils", color: "#EF4444" },
     { name: "Daily Life", description: "Everyday activities and common phrases", iconName: "home", color: "#06B6D4" },
+    { name: "Emotions", description: "Express feelings and emotions", iconName: "smile", color: "#EC4899" },
+    { name: "Workplace", description: "Professional and work-related signs", iconName: "briefcase", color: "#14B8A6" },
   ];
 
   const insertedCategories = await db.insert(categories).values(
@@ -64,22 +66,31 @@ async function seed() {
   }, {} as Record<string, string>);
 
   const signsData = [
-    { name: "Hello", description: "A friendly greeting", categoryId: categoryMap["Greetings"], difficulty: "beginner", instructions: "Wave your open hand from side to side at face level." },
-    { name: "Thank You", description: "Express gratitude", categoryId: categoryMap["Greetings"], difficulty: "beginner", instructions: "Touch your chin with your fingertips, then move your hand forward and down." },
-    { name: "Please", description: "Polite request", categoryId: categoryMap["Greetings"], difficulty: "beginner", instructions: "Rub your open palm in a circle on your chest." },
-    { name: "Sorry", description: "Apologize or express regret", categoryId: categoryMap["Greetings"], difficulty: "beginner", instructions: "Make a fist and rub it in a circle over your heart." },
-    { name: "Yes", description: "Affirmative response", categoryId: categoryMap["Greetings"], difficulty: "beginner", instructions: "Make a fist and nod it up and down like a head nodding yes." },
-    { name: "No", description: "Negative response", categoryId: categoryMap["Greetings"], difficulty: "beginner", instructions: "Extend your index and middle fingers together and snap them together with your thumb." },
-    { name: "A", description: "Letter A in sign alphabet", categoryId: categoryMap["Alphabet"], difficulty: "beginner", instructions: "Make a fist with your thumb alongside the fingers." },
-    { name: "B", description: "Letter B in sign alphabet", categoryId: categoryMap["Alphabet"], difficulty: "beginner", instructions: "Hold your fingers straight up with thumb tucked across palm." },
-    { name: "C", description: "Letter C in sign alphabet", categoryId: categoryMap["Alphabet"], difficulty: "beginner", instructions: "Curve your hand to form a C shape." },
-    { name: "Mother", description: "Sign for mother", categoryId: categoryMap["Family"], difficulty: "beginner", instructions: "Open hand with thumb on chin, fingers spread." },
-    { name: "Father", description: "Sign for father", categoryId: categoryMap["Family"], difficulty: "beginner", instructions: "Open hand with thumb on forehead, fingers spread." },
-    { name: "One", description: "Number 1", categoryId: categoryMap["Numbers"], difficulty: "beginner", instructions: "Hold up your index finger." },
-    { name: "Two", description: "Number 2", categoryId: categoryMap["Numbers"], difficulty: "beginner", instructions: "Hold up your index and middle fingers." },
-    { name: "Three", description: "Number 3", categoryId: categoryMap["Numbers"], difficulty: "beginner", instructions: "Hold up your thumb, index, and middle fingers." },
-    { name: "Water", description: "Sign for water", categoryId: categoryMap["Food & Drink"], difficulty: "beginner", instructions: "Make a W with three fingers and tap your chin twice." },
-    { name: "Food", description: "Sign for food or eat", categoryId: categoryMap["Food & Drink"], difficulty: "beginner", instructions: "Bring flattened O hand to mouth repeatedly." },
+    { name: "Hello", description: "A friendly greeting", categoryId: categoryMap["Greetings"], difficulty: "beginner", videoUrl: "/assets/sign_language_greetings_demo.mp4", instructions: "Wave your open hand from side to side at face level." },
+    { name: "Thank You", description: "Express gratitude", categoryId: categoryMap["Greetings"], difficulty: "beginner", videoUrl: "/assets/sign_language_greetings_demo.mp4", instructions: "Touch your chin with your fingertips, then move your hand forward and down." },
+    { name: "Please", description: "Polite request", categoryId: categoryMap["Greetings"], difficulty: "beginner", videoUrl: "/assets/sign_language_greetings_demo.mp4", instructions: "Rub your open palm in a circle on your chest." },
+    { name: "Sorry", description: "Apologize or express regret", categoryId: categoryMap["Greetings"], difficulty: "beginner", videoUrl: "/assets/sign_language_greetings_demo.mp4", instructions: "Make a fist and rub it in a circle over your heart." },
+    { name: "Yes", description: "Affirmative response", categoryId: categoryMap["Greetings"], difficulty: "beginner", videoUrl: "/assets/sign_language_greetings_demo.mp4", instructions: "Make a fist and nod it up and down like a head nodding yes." },
+    { name: "No", description: "Negative response", categoryId: categoryMap["Greetings"], difficulty: "beginner", videoUrl: "/assets/sign_language_greetings_demo.mp4", instructions: "Extend your index and middle fingers together and snap them together with your thumb." },
+    { name: "A", description: "Letter A in sign alphabet", categoryId: categoryMap["Alphabet"], difficulty: "beginner", videoUrl: "/assets/sign_language_letter_a_demo.mp4", instructions: "Make a fist with your thumb alongside the fingers." },
+    { name: "B", description: "Letter B in sign alphabet", categoryId: categoryMap["Alphabet"], difficulty: "beginner", videoUrl: "/assets/sign_language_letter_b_demo.mp4", instructions: "Hold your fingers straight up with thumb tucked across palm." },
+    { name: "C", description: "Letter C in sign alphabet", categoryId: categoryMap["Alphabet"], difficulty: "beginner", videoUrl: "/assets/sign_language_letter_c_demo.mp4", instructions: "Curve your hand to form a C shape." },
+    { name: "D", description: "Letter D in sign alphabet", categoryId: categoryMap["Alphabet"], difficulty: "beginner", videoUrl: "/assets/alphabet_signs_a-e_tutorial.mp4", instructions: "Point your index finger up, other fingers bent." },
+    { name: "E", description: "Letter E in sign alphabet", categoryId: categoryMap["Alphabet"], difficulty: "beginner", videoUrl: "/assets/alphabet_signs_a-e_tutorial.mp4", instructions: "Spread all fingers out, hand shaped like E." },
+    { name: "Mother", description: "Sign for mother", categoryId: categoryMap["Family"], difficulty: "beginner", videoUrl: "/assets/sign_language_hand_gestures_demo.mp4", instructions: "Open hand with thumb on chin, fingers spread." },
+    { name: "Father", description: "Sign for father", categoryId: categoryMap["Family"], difficulty: "beginner", videoUrl: "/assets/sign_language_hand_gestures_demo.mp4", instructions: "Open hand with thumb on forehead, fingers spread." },
+    { name: "Brother", description: "Sign for brother", categoryId: categoryMap["Family"], difficulty: "beginner", videoUrl: "/assets/sign_language_hand_gestures_demo.mp4", instructions: "Sign 'boy' then 'same'." },
+    { name: "Sister", description: "Sign for sister", categoryId: categoryMap["Family"], difficulty: "beginner", videoUrl: "/assets/sign_language_hand_gestures_demo.mp4", instructions: "Sign 'girl' then 'same'." },
+    { name: "One", description: "Number 1", categoryId: categoryMap["Numbers"], difficulty: "beginner", videoUrl: "/assets/sign_language_hand_gestures_demo.mp4", instructions: "Hold up your index finger." },
+    { name: "Two", description: "Number 2", categoryId: categoryMap["Numbers"], difficulty: "beginner", videoUrl: "/assets/sign_language_hand_gestures_demo.mp4", instructions: "Hold up your index and middle fingers." },
+    { name: "Three", description: "Number 3", categoryId: categoryMap["Numbers"], difficulty: "beginner", videoUrl: "/assets/sign_language_hand_gestures_demo.mp4", instructions: "Hold up your thumb, index, and middle fingers." },
+    { name: "Water", description: "Sign for water", categoryId: categoryMap["Food & Drink"], difficulty: "beginner", videoUrl: "/assets/sign_language_hand_gestures_demo.mp4", instructions: "Make a W with three fingers and tap your chin twice." },
+    { name: "Food", description: "Sign for food or eat", categoryId: categoryMap["Food & Drink"], difficulty: "beginner", videoUrl: "/assets/sign_language_hand_gestures_demo.mp4", instructions: "Bring flattened O hand to mouth repeatedly." },
+    { name: "Happy", description: "Express happiness or joy", categoryId: categoryMap["Emotions"], difficulty: "beginner", videoUrl: "/assets/sign_language_hand_gestures_demo.mp4", instructions: "Brush both hands upward on face, smiling." },
+    { name: "Sad", description: "Express sadness or sorrow", categoryId: categoryMap["Emotions"], difficulty: "beginner", videoUrl: "/assets/sign_language_hand_gestures_demo.mp4", instructions: "Trace both hands downward on face." },
+    { name: "Angry", description: "Express anger or annoyance", categoryId: categoryMap["Emotions"], difficulty: "intermediate", videoUrl: "/assets/sign_language_hand_gestures_demo.mp4", instructions: "Make claw hands near face, expression intense." },
+    { name: "Work", description: "Sign for work or job", categoryId: categoryMap["Workplace"], difficulty: "beginner", videoUrl: "/assets/sign_language_hand_gestures_demo.mp4", instructions: "Make fist hands, tap on top of each other." },
+    { name: "Help", description: "Request or offer help", categoryId: categoryMap["Daily Life"], difficulty: "beginner", videoUrl: "/assets/sign_language_hand_gestures_demo.mp4", instructions: "Lift left palm with right fist." },
   ];
 
   const insertedSigns = await db.insert(signs).values(
@@ -88,6 +99,7 @@ async function seed() {
       description: sign.description,
       categoryId: sign.categoryId,
       difficulty: sign.difficulty,
+      videoUrl: sign.videoUrl,
       instructions: sign.instructions,
     }))
   ).returning();
@@ -95,12 +107,17 @@ async function seed() {
   console.log("Created signs:", insertedSigns.length);
 
   const lessonsData = [
-    { title: "Getting Started with Sign Language", description: "Learn the basics of sign language and why it matters.", categoryId: categoryMap["Greetings"], difficulty: "beginner", estimatedMinutes: 10 },
-    { title: "The Alphabet A-I", description: "Master the first nine letters of the sign alphabet.", categoryId: categoryMap["Alphabet"], difficulty: "beginner", estimatedMinutes: 15 },
-    { title: "Basic Greetings", description: "Learn to say hello, goodbye, and other common greetings.", categoryId: categoryMap["Greetings"], difficulty: "beginner", estimatedMinutes: 12 },
+    { title: "Getting Started with Sign Language", description: "Learn the basics of sign language and why it matters.", categoryId: categoryMap["Greetings"], difficulty: "beginner", estimatedMinutes: 10, videoUrl: "/assets/sign_language_app_concept.png" },
+    { title: "The Alphabet A-E", description: "Master the first five letters of the sign alphabet.", categoryId: categoryMap["Alphabet"], difficulty: "beginner", estimatedMinutes: 15, videoUrl: "/assets/alphabet_signs_a-e_tutorial.mp4" },
+    { title: "The Alphabet F-J", description: "Learn letters F through J.", categoryId: categoryMap["Alphabet"], difficulty: "beginner", estimatedMinutes: 15 },
+    { title: "Basic Greetings", description: "Learn to say hello, goodbye, and other common greetings.", categoryId: categoryMap["Greetings"], difficulty: "beginner", estimatedMinutes: 12, videoUrl: "/assets/sign_language_greetings_demo.mp4" },
     { title: "Numbers 1-10", description: "Count from 1 to 10 in sign language.", categoryId: categoryMap["Numbers"], difficulty: "beginner", estimatedMinutes: 10 },
-    { title: "Family Members", description: "Learn signs for mother, father, and other family members.", categoryId: categoryMap["Family"], difficulty: "beginner", estimatedMinutes: 15 },
+    { title: "Numbers 11-20", description: "Learn to sign numbers 11 through 20.", categoryId: categoryMap["Numbers"], difficulty: "beginner", estimatedMinutes: 10 },
+    { title: "Family Members", description: "Learn signs for mother, father, and other family members.", categoryId: categoryMap["Family"], difficulty: "beginner", estimatedMinutes: 15, videoUrl: "/assets/sign_language_hand_gestures_demo.mp4" },
     { title: "Common Phrases", description: "Essential everyday phrases to get by.", categoryId: categoryMap["Daily Life"], difficulty: "intermediate", estimatedMinutes: 20 },
+    { title: "Food & Drink", description: "Learn signs for food, drinks, and eating.", categoryId: categoryMap["Food & Drink"], difficulty: "beginner", estimatedMinutes: 12 },
+    { title: "Emotions & Feelings", description: "Express your emotions in sign language.", categoryId: categoryMap["Emotions"], difficulty: "intermediate", estimatedMinutes: 15 },
+    { title: "Workplace Communication", description: "Professional signs for the workplace.", categoryId: categoryMap["Workplace"], difficulty: "intermediate", estimatedMinutes: 20 },
   ];
 
   const insertedLessons = await db.insert(lessons).values(

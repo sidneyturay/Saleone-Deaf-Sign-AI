@@ -55,18 +55,30 @@ export default function AIRecognition() {
 
   const handleAnalyze = async () => {
     setIsAnalyzing(true);
-    await new Promise((resolve) => setTimeout(resolve, 2000));
-    
-    setResult({
-      sign: "Hello",
-      accuracy: 85,
-      feedback: [
-        "Hand position is correct",
-        "Try to keep your fingers more spread apart",
-        "Movement speed is good",
-        "Consider practicing the wrist rotation",
-      ],
-    });
+    try {
+      const response = await fetch("/api/analyze-sign", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          videoData: "recorded_video",
+          expectedSign: "Hello",
+        }),
+      });
+
+      const data = await response.json();
+      setResult({
+        sign: data.sign,
+        accuracy: data.accuracy,
+        feedback: data.feedback,
+      });
+    } catch (error) {
+      console.error("Analysis error:", error);
+      setResult({
+        sign: "Error",
+        accuracy: 0,
+        feedback: ["Failed to analyze sign. Please try again."],
+      });
+    }
     setIsAnalyzing(false);
   };
 
