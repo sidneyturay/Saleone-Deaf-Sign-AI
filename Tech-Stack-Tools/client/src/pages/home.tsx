@@ -2,6 +2,7 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Layout } from "@/components/layout";
+import { useCounter } from "@/lib/use-counter";
 import {
   Hand,
   BookOpen,
@@ -31,6 +32,28 @@ const staggerContainer = {
     },
   },
 };
+
+function StatCounter({ stat, index }: any) {
+  const { ref, count } = useCounter(stat.value, 2500);
+
+  return (
+    <motion.div
+      ref={ref}
+      className="text-center"
+      initial={{ opacity: 0, scale: 0.9 }}
+      whileInView={{ opacity: 1, scale: 1 }}
+      viewport={{ once: true }}
+      transition={{ delay: index * 0.1 }}
+    >
+      <stat.icon className="h-8 w-8 mx-auto mb-2 opacity-80" />
+      <div className="font-serif text-3xl sm:text-4xl font-bold mb-1">
+        {count}
+        {stat.suffix}
+      </div>
+      <div className="text-sm opacity-80">{stat.label}</div>
+    </motion.div>
+  );
+}
 
 export default function Home() {
   const features = [
@@ -73,10 +96,10 @@ export default function Home() {
   ];
 
   const stats = [
-    { value: "500+", label: "Signs to Learn", icon: Hand },
-    { value: "50+", label: "Video Lessons", icon: Play },
-    { value: "1,000+", label: "Active Learners", icon: Users },
-    { value: "95%", label: "Satisfaction Rate", icon: Star },
+    { value: 500, label: "Signs to Learn", icon: Hand, suffix: "+" },
+    { value: 50, label: "Video Lessons", icon: Play, suffix: "+" },
+    { value: 1000, label: "Active Learners", icon: Users, suffix: "+" },
+    { value: 95, label: "Satisfaction Rate", icon: Star, suffix: "%" },
   ];
 
   const testimonials = [
@@ -252,18 +275,7 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {stats.map((stat, index) => (
-              <motion.div
-                key={stat.label}
-                className="text-center"
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-              >
-                <stat.icon className="h-8 w-8 mx-auto mb-2 opacity-80" />
-                <div className="font-serif text-3xl sm:text-4xl font-bold mb-1">{stat.value}</div>
-                <div className="text-sm opacity-80">{stat.label}</div>
-              </motion.div>
+              <StatCounter key={stat.label} stat={stat} index={index} />
             ))}
           </div>
         </div>
