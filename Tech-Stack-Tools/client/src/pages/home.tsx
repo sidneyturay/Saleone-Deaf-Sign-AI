@@ -2,7 +2,6 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Layout } from "@/components/layout";
-import DonationSection from "@/components/donation-section";
 import {
   Hand,
   BookOpen,
@@ -305,8 +304,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      <DonationSection />
 
       <section className="py-16 md:py-24 bg-card">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
