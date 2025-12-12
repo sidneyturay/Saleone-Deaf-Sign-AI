@@ -255,7 +255,7 @@ export class DatabaseStorage implements IStorage {
       questionText: question.questionText,
       signId: question.signId || null,
       videoUrl: question.videoUrl || null,
-      options: question.options,
+      options: question.options as string[] | null,
       correctAnswer: question.correctAnswer,
       points: question.points || 10,
       orderIndex: question.orderIndex || 0,
