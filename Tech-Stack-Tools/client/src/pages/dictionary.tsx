@@ -34,21 +34,6 @@ export default function Dictionary() {
     queryKey: ["/api/categories"],
   });
 
-  const filteredSigns = useMemo(() => {
-    return signs.filter((sign) => {
-      const matchesSearch =
-        sign.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        sign.description?.toLowerCase().includes(searchQuery.toLowerCase());
-      const matchesCategory =
-        selectedCategory === "all" || sign.categoryId === selectedCategory;
-      const matchesDifficulty =
-        selectedDifficulty === "all" || sign.difficulty === selectedDifficulty;
-      return matchesSearch && matchesCategory && matchesDifficulty;
-    });
-  }, [signs, searchQuery, selectedCategory, selectedDifficulty]);
-
-  const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
-
   const getCategoryName = (categoryId: string) => {
     return categories.find((c) => c.id === categoryId)?.name || "General";
   };
@@ -65,6 +50,29 @@ export default function Dictionary() {
         return "bg-muted text-muted-foreground";
     }
   };
+
+  const filteredSigns = useMemo(() => {
+    return signs.filter((sign) => {
+      const searchLower = searchQuery.toLowerCase();
+      const categoryName = getCategoryName(sign.categoryId).toLowerCase();
+      
+      const matchesSearch = !searchQuery || 
+        sign.name.toLowerCase().includes(searchLower) ||
+        sign.description?.toLowerCase().includes(searchLower) ||
+        categoryName.includes(searchLower) ||
+        sign.tips?.toLowerCase().includes(searchLower) ||
+        sign.instructions?.toLowerCase().includes(searchLower) ||
+        sign.relatedSigns?.some(related => related?.toLowerCase().includes(searchLower));
+      
+      const matchesCategory =
+        selectedCategory === "all" || sign.categoryId === selectedCategory;
+      const matchesDifficulty =
+        selectedDifficulty === "all" || sign.difficulty === selectedDifficulty;
+      return matchesSearch && matchesCategory && matchesDifficulty;
+    });
+  }, [signs, searchQuery, selectedCategory, selectedDifficulty, categories]);
+
+  const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 
   return (
     <Layout>
@@ -245,10 +253,10 @@ export default function Dictionary() {
                           </div>
                         </div>
                         <div className="flex items-center gap-2 mt-3">
-                          <Badge variant="outline" size="sm">
+                          <Badge variant="outline">
                             {getCategoryName(sign.categoryId)}
                           </Badge>
-                          <Badge className={getDifficultyColor(sign.difficulty || "beginner")} size="sm">
+                          <Badge className={getDifficultyColor(sign.difficulty || "beginner")}>
                             {sign.difficulty}
                           </Badge>
                         </div>
@@ -281,10 +289,10 @@ export default function Dictionary() {
                               {sign.description}
                             </p>
                             <div className="flex items-center gap-2 mt-1">
-                              <Badge variant="outline" size="sm">
+                              <Badge variant="outline">
                                 {getCategoryName(sign.categoryId)}
                               </Badge>
-                              <Badge className={getDifficultyColor(sign.difficulty || "beginner")} size="sm">
+                              <Badge className={getDifficultyColor(sign.difficulty || "beginner")}>
                                 {sign.difficulty}
                               </Badge>
                             </div>
