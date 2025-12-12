@@ -166,6 +166,7 @@ The application starts with `npm run dev` which runs both frontend and backend o
 - ✅ **SEED: Database populated with 25 signs, 11 lessons, 8 categories**
 - ✅ **VIDEOS: Video URLs linked to all content (using public assets)**
 - ✅ **AI: Gemini API integration ready - `/api/analyze-sign` endpoint active**
+- ✅ **DONATIONS: Donation section added to home page with 4 tiers, impact stats, and Sierra Leone context**
 
 ### Database Migration (Previous)
 - Migrated from in-memory storage to PostgreSQL with Drizzle ORM

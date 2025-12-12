@@ -1,0 +1,148 @@
+1️⃣ SHORT VERSION (MOBILE-FRIENDLY)
+Support Our Mission 💙
+
+Your donation helps provide free sign language education for the Deaf community in Sierra Leone.
+
+Choose a Donation
+
+$10 Supporter – Maintain the platform
+
+$25 Advocate (Popular) – Create new lessons
+
+$50 Champion – Improve AI & access
+
+$100 Leader – Transform lives
+
+Custom amount: $ ___
+
+Why Donate?
+
+Keep learning free
+
+Build new lessons
+
+Improve AI accuracy
+
+Support Deaf education & outreach
+
+✔ Secure payment • Confirmation email sent
+
+2️⃣ DONOR PROPOSAL VERSION (FORMAL)
+Project Title
+
+Salone Deaf Sign AI – Accessible Education for the Deaf in Sierra Leone
+
+Purpose
+
+Salone Deaf Sign AI is a community-driven initiative providing free sign language education and AI-powered accessibility tools for Deaf people across Sierra Leone.
+
+Use of Donations
+
+Donor contributions will support:
+
+Development of Salone Sign Language lessons
+
+Improvement of AI sign recognition accuracy
+
+Training of Deaf educators
+
+Community outreach in schools and rural areas
+
+Provision of learning devices for Deaf students
+
+Impact to Date
+
+1,200+ Deaf learners reached
+
+50+ sign language lessons developed
+
+6 partner schools engaged
+
+85% learning success rate
+
+Sustainability
+
+Donor funding ensures the platform remains free, inclusive, and locally relevant, supporting long-term Deaf empowerment in Sierra Leone.
+
+3️⃣ REACT COMPONENT (DONATE SECTION)
+export default function DonateSection() {
+  return (
+    <section className="p-6 max-w-xl mx-auto">
+      <h2 className="text-2xl font-bold mb-2">Support Our Mission 💙</h2>
+      <p className="mb-4">
+        Your donation helps provide free sign language education
+        for the Deaf community in Sierra Leone.
+      </p>
+
+      <div className="space-y-3">
+        <button className="w-full border p-3 rounded">💵 $10 – Supporter</button>
+        <button className="w-full border p-3 rounded bg-gray-100">
+          ⭐ $25 – Advocate (Popular)
+        </button>
+        <button className="w-full border p-3 rounded">🌟 $50 – Champion</button>
+        <button className="w-full border p-3 rounded">🏆 $100 – Leader</button>
+      </div>
+
+      <input
+        type="number"
+        placeholder="Custom amount ($)"
+        className="w-full mt-4 border p-2 rounded"
+      />
+
+      <p className="text-sm mt-4 text-gray-600">
+        Secure payment • Confirmation email sent
+      </p>
+    </section>
+  );
+}
+
+4️⃣ HTML VERSION (PLAIN)
+<section class="donate">
+  <h2>Support Our Mission 💙</h2>
+  <p>
+    Your donation helps provide free sign language education
+    for the Deaf community in Sierra Leone.
+  </p>
+
+  <button>$10 – Supporter</button>
+  <button>$25 – Advocate (Popular)</button>
+  <button>$50 – Champion</button>
+  <button>$100 – Leader</button>
+
+  <input type="number" placeholder="Custom amount ($)" />
+
+  <p>Secure payment • Confirmation email sent</p>
+</section>
+
+5️⃣ LOCALIZED FOR SIERRA LEONE CONTEXT 🇸🇱
+Why Your Support Matters
+
+Many Deaf learners in Sierra Leone lack access to sign language education
+
+Few trained Deaf teachers and limited learning materials
+
+Technology helps reach rural and underserved communities
+
+Local Impact
+
+Your donation supports:
+
+Salone Sign Language preservation
+
+Deaf education in schools and communities
+
+Youth empowerment and employment skills
+
+Inclusive digital learning made in Sierra Leone
+
+Next steps (tell me what you want):
+
+💳 Add mobile money (Orange / Africell) text
+
+🌍 Convert USD to Leones (SLE)
+
+🧾 Add tax / donor transparency section
+
+🎨 Style with Tailwind / Bootstrap
+
+🧩 Connect to Stripe / PayPal / Flutterwave
