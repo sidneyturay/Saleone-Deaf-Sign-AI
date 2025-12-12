@@ -53,16 +53,25 @@ export default function Dictionary() {
 
   const filteredSigns = useMemo(() => {
     return signs.filter((sign) => {
-      const searchLower = searchQuery.toLowerCase();
+      if (!searchQuery) return true;
+      
+      // Split search query into individual words for broader matching
+      const searchWords = searchQuery.toLowerCase().trim().split(/\s+/);
       const categoryName = getCategoryName(sign.categoryId).toLowerCase();
       
-      const matchesSearch = !searchQuery || 
-        sign.name.toLowerCase().includes(searchLower) ||
-        sign.description?.toLowerCase().includes(searchLower) ||
-        categoryName.includes(searchLower) ||
-        sign.tips?.toLowerCase().includes(searchLower) ||
-        sign.instructions?.toLowerCase().includes(searchLower) ||
-        sign.relatedSigns?.some(related => related?.toLowerCase().includes(searchLower));
+      // Check if any search word matches any sign attribute
+      const matchesSearch = searchWords.some(word => {
+        if (!word) return false;
+        
+        return (
+          sign.name.toLowerCase().includes(word) ||
+          sign.description?.toLowerCase().includes(word) ||
+          categoryName.includes(word) ||
+          sign.tips?.toLowerCase().includes(word) ||
+          sign.instructions?.toLowerCase().includes(word) ||
+          sign.relatedSigns?.some(related => related?.toLowerCase().includes(word))
+        );
+      });
       
       const matchesCategory =
         selectedCategory === "all" || sign.categoryId === selectedCategory;
